@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CutCue · 字幕检查</title>
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header><div class="brand"><i></i>CutCue</div><span class="tag">离线字幕检查</span>
+<span class="local">●　仅在本机处理</span></header>
+<main>
+  <div class="bar">
+    <div><small>SUBRIP　/　UTF-8</small><h1 id="file">江上清晨 · 示例</h1></div>
+    <div class="actions"><button id="openVideo">关联视频</button><button id="open" class="primary">打开 SRT</button></div>
+  </div>
+  <input hidden type="file" id="srt" accept=".srt,text/plain,application/x-subrip">
+  <input hidden type="file" id="movie" accept="video/*">
+  <p id="error" role="alert"></p>
+  <div class="grid">
+    <section>
+      <div class="heading"><h2>字幕源文件</h2><button class="flat" id="sample">载入示例</button></div>
+      <video hidden id="player" controls playsinline preload="metadata"></video>
+      <textarea aria-label="字幕内容" spellcheck="false" placeholder="粘贴 UTF-8 编码的 SRT 字幕，或将文件拖进来"></textarea>
+      <div class="foot"><span id="count"></span><button class="flat" id="save">另存 SRT 副本 ↓</button></div>
+    </section>
+    <section>
+      <div class="heading"><h2>检查结果</h2><button class="flat" id="report">导出 JSON ↓</button></div>
+      <div class="summary" role="status"><b id="errors"></b><b id="warnings"></b></div>
+      <p class="hint">点击问题定位原文。关联视频后可同步跳转。</p>
+      <div id="list"></div>
+      <details><summary>检查阈值</summary>
+        <div class="settings">
+        <label>最短时长（毫秒）<input type="number" min="1" id="minMs" value="600"></label>
+        <label>最长时长（毫秒）<input type="number" min="1" id="maxMs" value="7000"></label>
+        <label>每行最多字符<input type="number" min="1" id="maxChars" value="18"></label>
+        <label>每条最多行数<input type="number" min="1" id="maxLines" value="2"></label>
+        </div>
+      </details>
+    </section>
+  </div>
+  <footer>CutCue　/　v0.1.0<span>修改保存在当前页面，关闭前请另存副本。</span></footer>
+</main>
+<script src="cutcue.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

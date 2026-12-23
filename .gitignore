@@ -1,0 +1,11 @@
+*.srt
+!examples/clean.srt
+!examples/demo.srt
+*.mp4
+*.mov
+*.webm
+*.report.json
+node_modules/
+.env*
+.DS_Store
+Thumbs.db
